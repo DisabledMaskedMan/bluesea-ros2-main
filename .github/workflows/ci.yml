@@ -43,7 +43,9 @@ jobs:
           sudo apt-get install -y python3-pytest
 
       - name: Prepare non-hardware test configuration
-        run: cp .github/ci-config.yaml src/nav6_cpp/config/config.yaml
+        run: |
+          mkdir -p src/nav6_cpp/config
+          cp .github/ci-config.yaml src/nav6_cpp/config/config.yaml
 
       - name: Build workspace
         shell: bash
