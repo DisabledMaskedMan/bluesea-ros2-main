@@ -39,7 +39,8 @@ jobs:
           source /opt/ros/jazzy/setup.bash
           sudo rosdep init 2>/dev/null || true
           rosdep update
-          rosdep install --from-paths src --ignore-src --rosdistro jazzy -y
+          rosdep install --from-paths src/nav6_cpp --ignore-src --rosdistro jazzy -y
+          sudo apt-get install -y python3-pytest
 
       - name: Prepare non-hardware test configuration
         run: cp .github/ci-config.yaml src/nav6_cpp/config/config.yaml
