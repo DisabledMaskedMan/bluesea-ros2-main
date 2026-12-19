@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>nav6 只读监控</title>
+  <link rel="stylesheet" href="/monitor.css">
+</head>
+<body>
+  <main>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">NAV6 · READ ONLY</p>
+        <h1>车辆与雷达</h1>
+      </div>
+      <div class="header-status">
+        <span id="health-dot" class="status-dot" aria-hidden="true"></span>
+        <p id="mode">正在连接节点…</p>
+      </div>
+    </header>
+
+    <section class="monitor" aria-label="雷达点云、ROI与地图位置统一监控">
+      <div class="monitor-heading">
+        <div>
+          <h2>实时空间视图</h2>
+          <p id="health">等待扫描数据</p>
+        </div>
+        <a class="download" href="/api/snapshot" download="nav6_snapshot.json" aria-label="下载当前快照" title="下载当前快照">↓ <span>快照</span></a>
+      </div>
+      <canvas id="monitor" aria-label="车体坐标中的雷达点云、规划曲线、末端直线、实际轨迹与目标"></canvas>
+      <div class="legend" aria-label="图例">
+        <span><i class="swatch scan"></i>雷达点云 Lu→B</span>
+        <span><i class="swatch radar"></i>雷达位置 / ROI Lu→B</span>
+        <span><i class="swatch body"></i>车体 ROI B</span>
+        <span><i class="swatch pose"></i>车辆定位</span>
+        <span><i class="swatch estimate"></i>命令估算</span>
+        <span><i class="swatch target"></i>目标</span>
+        <span><i class="swatch" style="background:#ffbf69"></i>去程曲线</span>
+        <span><i class="swatch" style="background:#55d8ff"></i>末段直线</span>
+        <span><i class="swatch" style="background:#94a3b8"></i>实际轨迹</span>
+      </div>
+    </section>
+
+    <section class="details" aria-label="状态详情">
+      <p id="pickup-error" aria-live="polite">本轮尚无取货到点误差</p>
+      <p id="prediction">暂无估算位置</p>
+      <p id="path-status">等待规划路径</p>
+      <pre id="state" aria-live="polite"></pre>
+    </section>
+  </main>
+  <script src="/monitor.js"></script>
+</body>
+</html>

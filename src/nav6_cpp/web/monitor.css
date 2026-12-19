@@ -1,0 +1,48 @@
+:root {
+  color-scheme: dark;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: #e4edf2;
+  background: #111820;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* { box-sizing: border-box; }
+body { min-width: 320px; margin: 0; }
+main { width: min(1500px, 100%); margin: 0 auto; padding: 22px 28px 32px; }
+.topbar { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-bottom: 18px; }
+.eyebrow { margin: 0 0 5px; color: #8ba2ae; font-size: 11px; font-weight: 700; }
+h1 { margin: 0; font-size: 24px; font-weight: 650; }
+.header-status { display: flex; align-items: center; gap: 9px; min-width: 0; }
+#mode { margin: 0; color: #c0ced5; font-size: 13px; text-align: right; }
+.status-dot { flex: 0 0 9px; width: 9px; height: 9px; border-radius: 50%; background: #e6aa4c; }
+.status-dot.healthy { background: #54c6a2; }
+.status-dot.error { background: #e36e68; }
+.monitor { border-top: 1px solid #34434d; border-bottom: 1px solid #34434d; }
+.monitor-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 13px 0 12px; }
+h2 { margin: 0; font-size: 15px; font-weight: 620; }
+#health { margin: 4px 0 0; color: #9fb0b9; font-size: 12px; }
+.download { display: inline-flex; align-items: center; gap: 7px; color: #9bdccf; font-size: 12px; text-decoration: none; }
+.download:hover { color: #d1fff2; }
+#monitor { display: block; width: 100%; height: min(70vh, 740px); min-height: 410px; border: 1px solid #33434d; border-radius: 5px; background: #0b1117; }
+.legend { display: flex; flex-wrap: wrap; gap: 10px 20px; padding: 12px 0 15px; color: #b5c3ca; font-size: 11px; }
+.legend span { display: inline-flex; align-items: center; gap: 7px; }
+.swatch { display: inline-block; width: 9px; height: 9px; border-radius: 2px; background: #7de0bd; }
+.swatch.radar { background: #ef7773; }
+.swatch.body { background: #6faeff; }
+.swatch.pose { background: #f5be63; }
+.swatch.estimate { background: #e58ebc; }
+.swatch.target { background: #a7b6ff; }
+.details { padding-top: 14px; }
+#pickup-error { margin: 0 0 10px; color: #d5e1ff; font-size: 14px; line-height: 1.7; font-variant-numeric: tabular-nums; }
+#prediction { margin: 0 0 10px; color: #aebdc5; font-size: 12px; line-height: 1.6; }
+pre { max-height: 190px; margin: 0; overflow: auto; color: #7f939f; font-size: 10px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+@media (max-width: 700px) {
+  main { padding: 16px 14px 24px; }
+  .topbar { align-items: flex-start; padding-bottom: 14px; }
+  h1 { font-size: 21px; }
+  #mode { max-width: 190px; font-size: 11px; }
+  #monitor { height: 78vh; min-height: 560px; }
+  .legend { gap: 9px 14px; }
+}

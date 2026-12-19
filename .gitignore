@@ -1,0 +1,16 @@
+# Local build products and historical snapshots
+/build/
+/install/
+/log/
+/nav6_backups/
+/sdk_dual_protection/
+/nav6_results/
+/src/nav6_cpp/docs/HANDOFF*.md
+/src/nav6_cpp/docs/CENTERLINE_RETURN_*.md
+
+# Local hardware configuration and generated test reports
+/src/nav6_cpp/config/config.yaml
+**/__pycache__/
+*.py[cod]
+/.vscode/settings.json
+/livox_viewer2_progress_*.md

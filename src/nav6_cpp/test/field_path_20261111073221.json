@@ -1,0 +1,249 @@
+{
+  "source_run": "run_20261111073221",
+  "attempts": [
+    {
+      "source": "initial_localization",
+      "trigger": "initial_localization",
+      "departure_pose_source": "real_localization",
+      "attempt_sequence": 1,
+      "feasible": true,
+      "departure_pose": [
+        -6.1895943,
+        -0.25372,
+        0.022993738
+      ],
+      "goal_pose": [
+        -11.3553218089,
+        0.252657614532,
+        0.240190582955
+      ],
+      "relative_error": {
+        "longitudinal_m": 4.89697216025,
+        "lateral_m": -1.72070411355,
+        "distance_m": 5.19048735522,
+        "heading_rad": 0.217196844955,
+        "heading_deg": 12.4444625395
+      },
+      "curvature_limit_per_m": 0.646129207878,
+      "search": {
+        "adaptive": true,
+        "lower_m": 0.25,
+        "upper_m": 1.46909164808,
+        "step_m": 0.02,
+        "preferred_point_m": 1.46909164808,
+        "curvature_samples": 101
+      }
+    },
+    {
+      "source": "localization_update_replan",
+      "trigger": "localization_update_replan",
+      "departure_pose_source": "real_localization",
+      "attempt_sequence": 2,
+      "feasible": true,
+      "departure_pose": [
+        -6.2735667,
+        -0.25509045,
+        0.018278472
+      ],
+      "goal_pose": [
+        -11.3553218089,
+        0.252657614532,
+        0.240190582955
+      ],
+      "relative_error": {
+        "longitudinal_m": 4.81508437164,
+        "lateral_m": -1.7020592169,
+        "distance_m": 5.10705816335,
+        "heading_rad": 0.221912110955,
+        "heading_deg": 12.7146273806
+      },
+      "curvature_limit_per_m": 0.646129207878,
+      "search": {
+        "adaptive": true,
+        "lower_m": 0.25,
+        "upper_m": 1.44452531149,
+        "step_m": 0.02,
+        "preferred_point_m": 1.44452531149,
+        "curvature_samples": 101
+      }
+    },
+    {
+      "source": "localization_update_replan",
+      "trigger": "localization_update_replan",
+      "departure_pose_source": "real_localization",
+      "attempt_sequence": 3,
+      "feasible": true,
+      "departure_pose": [
+        -6.349258,
+        -0.25500193,
+        0.013037592
+      ],
+      "goal_pose": [
+        -11.5001747207,
+        0.282664912119,
+        0.233197395955
+      ],
+      "relative_error": {
+        "longitudinal_m": 4.88724501546,
+        "lateral_m": -1.71343656314,
+        "distance_m": 5.17890226757,
+        "heading_rad": 0.220159803955,
+        "heading_deg": 12.614227585
+      },
+      "curvature_limit_per_m": 0.646129207878,
+      "search": {
+        "adaptive": true,
+        "lower_m": 0.25,
+        "upper_m": 1.46617350464,
+        "step_m": 0.02,
+        "preferred_point_m": 1.46617350464,
+        "curvature_samples": 101
+      }
+    },
+    {
+      "source": "localization_update_replan",
+      "trigger": "localization_update_replan",
+      "departure_pose_source": "real_localization",
+      "attempt_sequence": 4,
+      "feasible": true,
+      "departure_pose": [
+        -6.5195794,
+        -0.25321874,
+        -0.012578628
+      ],
+      "goal_pose": [
+        -11.3876041211,
+        0.267816286643,
+        0.23615300139
+      ],
+      "relative_error": {
+        "longitudinal_m": 4.61101028605,
+        "lateral_m": -1.64551703924,
+        "distance_m": 4.89582905997,
+        "heading_rad": 0.24873162939,
+        "heading_deg": 14.2512725955
+      },
+      "curvature_limit_per_m": 0.646129207878,
+      "search": {
+        "adaptive": true,
+        "lower_m": 0.25,
+        "upper_m": 1.38330308581,
+        "step_m": 0.02,
+        "preferred_point_m": 1.38330308581,
+        "curvature_samples": 101
+      }
+    },
+    {
+      "source": "localization_update_replan",
+      "trigger": "localization_update_replan",
+      "departure_pose_source": "real_localization",
+      "attempt_sequence": 5,
+      "feasible": true,
+      "departure_pose": [
+        -6.717164,
+        -0.24719074,
+        -0.03199782
+      ],
+      "goal_pose": [
+        -11.3876041211,
+        0.267816286643,
+        0.23615300139
+      ],
+      "relative_error": {
+        "longitudinal_m": 4.42031993767,
+        "lateral_m": -1.59342863382,
+        "distance_m": 4.69874910614,
+        "heading_rad": 0.26815082139,
+        "heading_deg": 15.3639103386
+      },
+      "curvature_limit_per_m": 0.646129207878,
+      "search": {
+        "adaptive": true,
+        "lower_m": 0.25,
+        "upper_m": 1.3260959813,
+        "step_m": 0.02,
+        "preferred_point_m": 1.3260959813,
+        "curvature_samples": 101
+      }
+    },
+    {
+      "source": "localization_update_replan",
+      "trigger": "localization_update_replan",
+      "departure_pose_source": "real_localization",
+      "attempt_sequence": 6,
+      "feasible": true,
+      "departure_pose": [
+        -6.8868814,
+        -0.23834395,
+        -0.04395419
+      ],
+      "goal_pose": [
+        -11.3876041211,
+        0.267816286643,
+        0.23615300139
+      ],
+      "relative_error": {
+        "longitudinal_m": 4.25738283726,
+        "lateral_m": -1.54511959879,
+        "distance_m": 4.52909518531,
+        "heading_rad": 0.28010719139,
+        "heading_deg": 16.0489598779
+      },
+      "curvature_limit_per_m": 0.646129207878,
+      "search": {
+        "adaptive": true,
+        "lower_m": 0.25,
+        "upper_m": 1.313,
+        "step_m": 0.02,
+        "preferred_point_m": 1.313,
+        "curvature_samples": 101
+      }
+    },
+    {
+      "source": "localization_update_replan",
+      "trigger": "localization_update_replan",
+      "departure_pose_source": "real_localization",
+      "attempt_sequence": 7,
+      "feasible": false,
+      "departure_pose": [
+        -7.110935,
+        -0.22647329,
+        -0.05521982
+      ],
+      "goal_pose": [
+        -11.3876041211,
+        0.267816286643,
+        0.23615300139
+      ],
+      "relative_error": {
+        "longitudinal_m": 4.04232510291,
+        "lateral_m": -1.48115789823,
+        "distance_m": 4.30513890103,
+        "heading_rad": 0.29137282139,
+        "heading_deg": 16.6944329305
+      },
+      "curvature_limit_per_m": 0.646129207878,
+      "search": {
+        "adaptive": true,
+        "lower_m": 0.25,
+        "upper_m": 1.313,
+        "step_m": 0.02,
+        "preferred_point_m": 1.313,
+        "curvature_samples": 101
+      },
+      "closest_candidate": {
+        "point_m": 0.853,
+        "maximum_curvature_per_m": 0.685615117195,
+        "entry_lateral_m": -0.0415431575669,
+        "entry_heading_deg": -12.5593817923,
+        "constraint_ratios": {
+          "curvature": 1.06111147559,
+          "lateral": 0.207715787834,
+          "heading": 1.04661514936,
+          "score": 1.06111147559
+        },
+        "feasible": false
+      }
+    }
+  ]
+}

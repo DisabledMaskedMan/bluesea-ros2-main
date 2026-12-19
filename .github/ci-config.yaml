@@ -1,0 +1,412 @@
+detection:
+  max_scan_age_s: 0.5
+  future_tolerance_s: 0.05
+  stream_timeout_s: 1.0
+  max_scan_points: 20000
+  lidar:
+    beam:
+      upside_down: true
+      roi:
+      - 0.0
+      - 10.0
+      - -2.0
+      - 2.0
+      gap: 0.06
+      residual: 0.015
+      min_points: 12
+      expected_length: 0.954
+      min_factor: 0.8
+      max_factor: 1.2
+      max_rmse: 0.012
+      roi_margin: 0.01
+      max_normal_angle_deg: 60.0
+      ambiguity_margin: 0.12
+      face_filter:
+        enabled: true
+        max_fork_normal_angle_deg: 45.0
+        split_residual_m: 0.06
+        merge_angle_deg: 8.0
+    extrinsics:
+      yaw_B_from_Lu_deg: 0.0
+      roll_B_from_Lu_deg: 0.0
+      pitch_B_from_Lu_deg: 0.0
+      translation_B_from_Lu_m:
+      - 0.0
+      - 0.0
+      - 0.0
+      calibration_id: synthetic_ci_fixture
+      status: synthetic_ci_fixture
+      physical_left_verified: false
+    pickup:
+      insertion_depth_m: 0.5
+      front_reference_offset_m: 0.0
+      max_abs_yaw_B_deg: 60.0
+  perception:
+    max_scan_age_s: 0.5
+    max_pose_gap_s: 0.15
+    max_rpc_s: 0.3
+    history_size: 100
+  target_lock:
+    enabled: 1
+    initial_selection: centerline
+    initial_longitudinal_margin_m: 0.05
+    initial_centerline_margin_m: 0.05
+    initial_max_fork_angle_deg: 20.0
+    position_deadband_m: 0.05
+    heading_deadband_deg: 2.0
+    update_samples: 3
+    update_spread_m: 0.05
+    update_spread_deg: 2.0
+  sensor_continuity:
+    enabled: 1
+    pair_wait_s: 0.35
+    max_cached_target_age_s: 1.0
+    pairing_buffer_size: 8
+  target_age_s: 0.5
+  stable_samples: 3
+  target_spread_m: 0.2
+  target_spread_deg: 2.0
+  target_jump_m: 0.1
+  target_jump_deg: 10.0
+motion_control:
+  record_directory: /tmp/nav6-ci-results
+  original_project: /tmp/nav6-ci-project
+  mode: shadow
+  default_cycles: 1
+  default_pause_s: 0.0
+  default_speed_scale: 1.0
+  mission:
+    runtime_guards:
+      future_telemetry_tolerance_s: 0.05
+      max_fork_height_m: 0.3
+      pose_stall_motion_speed_mps: 0.03
+      pose_stall_min_translation_m: 0.005
+      pose_stall_min_yaw_rad: 0.002
+      forward_creep_min_remaining_m: 0.01
+    switch_distance_m: 3.1
+    target_height_m: 0.035
+    pickup_contact:
+      enabled: 1
+      speed_mps: 0.3
+      max_extra_distance_m: 1.0
+      timeout_s: 10.0
+      stable_samples: 3
+      stable_duration_s: 0.1
+      stop_speed_mps: 0.01
+    pickup_lift:
+      target_height_m: 0.08
+      tolerance_m: 0.01
+      timeout_s: 25.0
+    startup_lift:
+      enabled: 0
+    detect_height_m: 0.12
+    detect_height_timeout_s: 125.0
+    control_hz: 10.0
+    max_duration_s: 240.0
+    initial_wait_s: 120.0
+    scan_prewarm:
+      ready_timeout_s: 10.0
+    position_tolerance_m: 0.06
+    heading_tolerance_deg: 2.0
+    goal_tolerance:
+      enabled: 1
+      longitudinal_m: 0.56
+      lateral_m: 0.2
+      heading_deg: 15.0
+    settle_s: 0.5
+    height_tolerance_m: 0.01
+    height_stable_samples: 3
+    lower_timeout_s: 25.0
+    entry_front_clearance_m: 0.65
+    entry_brake_margin_m: 0.05
+    entry_lateral_tolerance_m: 0.2
+    entry_heading_tolerance_deg: 30.0
+    max_initial_heading_deg: 90.0
+    max_initial_lateral_m: 10.0
+    max_pose_jump_m: 1.0
+    max_pose_jump_deg: 45.0
+    pose_jump_guard:
+      enabled: 1
+      min_update_interval_s: 0.5
+      max_update_interval_s: 1.0
+      speed_margin_mps: 0.1
+      hard_limit_m: 2.4
+    pose_prediction:
+      enabled: 0
+      max_extrapolation_s: 1.5
+      max_center_speed_mps: 0.4
+      max_correction_m: 0.2
+      max_correction_deg: 10.0
+    pose_stall_s: 10
+    max_tracking_heading_deg: 90.0
+    max_travel_m: 100.0
+    prealignment:
+      algorithm: quintic_hermite
+      steering_rate_budget_ratio: 0.5
+      terminal_straight_front_clearance_m: 1.0
+      enabled: 1
+      adaptive_enabled: 1
+      progress_ratio: 0.7
+      gate_margin_m: 0.1
+      minimum_curve_length_m: 0.5
+      max_initial_tangent_deg: 45.0
+      planning_wheelbase_m: 0.9
+      planning_max_steering_rad: 1.308996939
+      curvature_utilization: 0.85
+      curvature_samples: 101
+      candidate_step_m: 0.02
+      minimum_completion_remaining_m: 0.25
+      planned_entry_lateral_m: 0.2
+      planned_entry_heading_deg: 12.0
+      base_cross_track_gain: 1.0
+      cross_track_gain_reduction: 0.2
+      minimum_cross_track_gain: 0.65
+      base_correction_limit_deg: 20.0
+      max_correction_limit_deg: 35.0
+    speed_planning:
+      enabled: 1
+      braking_margin_m: 0.1
+      target_time_s: 16.0
+      early_lowering:
+        enabled: 1
+        radar_distance_m: 3.1
+        max_lateral_m: 0.12
+        max_heading_deg: 5.0
+        max_planned_steering_deg: 10.0
+      adaptive_speed:
+        enabled: 1
+        full_lateral_m: 0.04
+        slow_lateral_m: 0.2
+        full_heading_deg: 2.0
+        slow_heading_deg: 12.0
+        full_steering_deg: 8.0
+        slow_steering_deg: 22.0
+        max_lateral_accel_mps2: 0.35
+        quality_rise_time_s: 0.8
+        precision_longitudinal_kp: 1.8
+        height_gate_remaining_m: 1.5
+        height_gate_blend_m: 0.6
+        precision_distance_m: 0.12
+        precision_speed_mps: 0.2
+        entry_distance_m: 0.5
+        entry_speed_mps: 0.45
+        approach_distance_m: 1.5
+        approach_speed_mps: 0.8
+        cruise_distance_m: 3.5
+        cruise_speed_mps: 1.0
+      alignment_boost:
+        enabled: 1
+        engage_lateral_m: 0.06
+        engage_heading_deg: 2.0
+        release_lateral_margin_m: 0.02
+        release_heading_margin_deg: 1.0
+      stages:
+      - min_distance_m: 5.0
+        speed_mps: 1.0
+        longitudinal_kp: 0.6
+        heading_kp: 1.6
+        heading_kd: 0.1
+        lookahead_m: 1.8
+        steering_rate_rps: 0.5
+        turn_speed_mps: 0.3
+      - min_distance_m: 3.0
+        speed_mps: 0.8
+        longitudinal_kp: 0.7
+        heading_kp: 1.8
+        heading_kd: 0.1
+        lookahead_m: 1.5
+        steering_rate_rps: 0.5
+        turn_speed_mps: 0.25
+      - min_distance_m: 2.0
+        speed_mps: 0.6
+        longitudinal_kp: 0.8
+        heading_kp: 2.0
+        heading_kd: 0.1
+        lookahead_m: 1.2
+        steering_rate_rps: 0.6
+        turn_speed_mps: 0.2
+      - min_distance_m: 0.5
+        speed_mps: 0.4
+        fallback_speed_mps: 0.3
+        longitudinal_kp: 1.0
+        heading_kp: 2.0
+        heading_kd: 0.1
+        lookahead_m: 1.0
+        steering_rate_rps: 0.6
+        turn_speed_mps: 0.15
+      - min_distance_m: 0.25
+        speed_mps: 0.18
+        fallback_speed_mps: 0.1
+        longitudinal_kp: 1.2
+        heading_kp: 2.0
+        heading_kd: 0.1
+        lookahead_m: 0.6
+        steering_rate_rps: 0.4
+        turn_speed_mps: 0.08
+      - min_distance_m: 0.0
+        speed_mps: 0.1
+        longitudinal_kp: 1.2
+        heading_kp: 2.0
+        heading_kd: 0.1
+        lookahead_m: 0.6
+        steering_rate_rps: 0.4
+        turn_speed_mps: 0.08
+    servo:
+      longitudinal_kp: 0.4
+      longitudinal_ki: 0.0
+      longitudinal_kd: 0.0
+      heading_kp: 2.0
+      heading_ki: 0.0
+      heading_kd: 0.1
+      cross_track_gain: 1.0
+      cross_track_correction_limit_deg: 20.0
+      lookahead_m: 1.0
+      max_steering_rad: 1.308996939
+      steering_rate_rps: 0.6
+      steering_sign: -1
+      derivative_filter_s: 0.2
+    motion_profile:
+      '220': 1.0
+      '224': 0.3
+      '600': 0.6
+      '604': 1.0
+      '608': 0.6
+      60c: 2.1
+      '610': 2.1
+      '614': 0.3
+      '618': 0.5
+      61c: 0.1
+    hardware:
+      table_url: ws://127.0.0.1:6060
+      drive_url: ws://127.0.0.1:1202
+      runtime_guards:
+        lower_fork_rise_limit_m: 0.006
+        profile_prepare_min_timeout_s: 10.0
+        profile_prepare_read_multiplier: 4
+        profile_prepare_extra_reads: 10
+        profile_readback_tolerance: 1.0e-05
+        lower_feedback_sample_max_age_s: 0.15
+        recovery_stable_samples: 3
+        recovery_feedback_max_age_s: 0.5
+      poll_interval_s: 0.05
+      steering_center_tolerance_rad: 0.06
+      steering_center_timeout_s: 3.0
+      request_timeout_s: 0.3
+      feedback_request_timeout_s: 0.1
+      drive_send_timeout_s: 0.1
+      status_request_timeout_s: 0.3
+      status_poll_hz: 1.0
+      feedback_poll_hz: 20.0
+      feedback_max_age_s: 0.3
+      status_cache_max_age_s: 1.5
+      pose_table_address: '100'
+      pose_table_len: 12
+      pose_table_count: 3
+      dispatch_margin_s: 0.03
+      height_feedback_timeout_s: 0.2
+      command_rate_hz: 10.0
+      command_ttl_s: 0.35
+      steering_rate_rps: 0.6
+      max_steering_rate_rps: 0.6
+      stop_timeout_s: 12.0
+      stable_samples: 3
+      max_steering_rad: 1.308996939
+      stop_speed_mps: 0.06
+      stop_angular_speed_rps: 0.04
+      startup_height_lower_tolerance_m: 0.005
+      startup_height_upper_tolerance_m: 0.02
+      startup_height_stability_span_m: 0.002
+      lowered_height_tolerance_m: 0.01
+      feedback_recovery_timeout_s: 8.0
+      feedback_recovery_stop_timeout_s: 16.0
+      startup_height_max_overshoot_m: 0.01
+      startup_height_settle_s: 0.3
+      telemetry_timeout_s: 0.5
+  return_route:
+    mode: table_direct
+    table_change_480_enabled: 0
+    table_release_distance_m: 2.0
+    remote_tracking:
+      lookahead_m: 0.6
+      withdrawal_speed_mps: 0.2
+      withdrawal_margin_m: 0.1
+      stop_remaining_m: 0.5
+      cross_track_limit_m: 0.3
+      heading_limit_deg: 45.0
+    final_approach:
+      enabled: 1
+      target_pose:
+      - 0.0
+      - 0.0
+      - 0.0
+      position_tolerance_m: 0.2
+      heading_tolerance_deg: 5.0
+      cross_track_limit_m: 0.3
+      lookahead_m: 0.6
+      speed_mps: 0.4
+    guards:
+      feedback_retry_delay_s: 0.05
+      snapshot_max_duration_s: 0.5
+      max_fork_height_m: 3.0
+      fork_height_drift_m: 0.01
+      stationary_pose_drift_m: 0.1
+      stationary_pose_drift_deg: 3.0
+      submission_pose_drift_m: 0.1
+      submission_pose_drift_deg: 10.0
+      profile_readback_tolerance: 1.0e-05
+      baseline_stop_speed_mps: 0.06
+      baseline_stop_angular_rps: 0.04
+      baseline_max_rpc_s: 0.5
+      baseline_pose_drift_m: 0.1
+      baseline_pose_drift_deg: 3.0
+    position_tolerance_m: 0.8
+    heading_tolerance_deg: 50.0
+    node_speed_mps: 1.2
+    poll_interval_s: 0.1
+    rpc_timeout_s: 0.5
+    feedback_outage_timeout_s: 2.0
+    route_timeout_s: 120.0
+    motion_start_timeout_s: 8.0
+    motion_start_min_displacement_m: 0.005
+    start_timeout_s: 5.0
+    stop_timeout_s: 4.0
+    stable_samples: 3
+    max_route_distance_m: 18.0
+    profile_source: synthetic_ci_fixture
+    motion_profile:
+      '220': 1.2
+      '224': 0.6
+      '600': 2.0
+      '604': 4.0
+      '608': 1.0
+      60c: 18
+      '610': 0.2
+      '614': 0.1
+      '618': 0.1
+      61c: 0.0
+      '620': 1.0
+      '624': 0.15
+      '628': 0.3
+      62c: 0.05
+      '640': 0.65
+      '644': 0.2
+      '648': 0.3
+      64c: 0.05
+      '660': 0.8
+      '664': 0.2
+      '668': 0.15
+      66c: 0.05
+ros_communication:
+  scan_topic: /scan
+  action_name: /nav6/roundtrip
+  state_topic: /nav6/state
+  state_period_s: 0.5
+  use_sim_time: false
+  trigger_topic: /agv/pickup_status
+  roundtrip_done_topic: /agv/navigation_status
+webserver:
+  enabled: true
+  bind_address: 127.0.0.1
+  port: 8881
+  request_timeout_s: 3.0
+  static_root: ''
